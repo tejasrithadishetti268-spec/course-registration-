@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - KITSW</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      margin-bottom: 22px;
+      box-sizing: border-box;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: white;
+      color: black;
+    }
+
+    .contact-form textarea {
+      resize: none;
+      height: 150px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.5);
+    }
+
+    .contact-form button {
+      background: #ffd700;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border: 2px solid #003b73;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: white;
+      color: #003b73;
+      transform: translateY(-3px);
+    }
+
+    .success-message {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .contact-info-text {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .contact-info-text h2 {
+      margin-bottom: 15px;
+    }
+
+    .contact-info-text p {
+      font-size: 20px;
+      margin-bottom: 22px;
+    }
+  </style>
+</head>
+
+<body class="faculty-page">
+
+  <nav class="navbar">
+    <h2 class="logo">KITSW</h2>
+
+     <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="about.html">about</a></li>
+        
+      </ul>
+  </nav>
+
+  <section class="faculty-section">
+
+    <h1>Contact Us</h1>
+
+    <div class="faculty-card" style="max-width:800px;margin:auto;">
+
+      <div class="contact-info-text">
+        <h2>KITSW Course Registration Office</h2>
+
+        <p><strong>Email:</strong> support@kitsw.ac.in</p>
+
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+
+        <p><strong>Address:</strong> KITSW, Hasanparthy, Warangal, Telangana</p>
+      </div>
+
+      <form id="contactForm" class="contact-form">
+
+        <input 
+          type="text" 
+          id="contactName" 
+          placeholder="Your Name" 
+          required
+        >
+
+        <input 
+          type="email" 
+          id="contactEmail" 
+          placeholder="Your Gmail Address" 
+          required
+          pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
+          title="Email must end with @gmail.com"
+        >
+
+        <textarea 
+          id="contactMessage" 
+          placeholder="Enter your message" 
+          required
+        ></textarea>
+
+        <button type="submit">Send Message</button>
+
+        <p id="successMsg" class="success-message"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+    const contactEmail = document.getElementById("contactEmail");
+
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const emailValue = contactEmail.value.trim();
+
+      const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+      if (!gmailPattern.test(emailValue)) {
+        successMsg.textContent = "Please enter a valid Gmail address ending with @gmail.com";
+        successMsg.style.color = "red";
+        return;
+      }
+
+      successMsg.textContent = "Message sent successfully!";
+      successMsg.style.color = "lightgreen";
+
+      contactForm.reset();
+
+      setTimeout(function() {
+        successMsg.textContent = "";
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>

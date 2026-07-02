@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - KITSW</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .register-form input,
+    .register-form select {
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      margin-bottom: 22px;
+      box-sizing: border-box;
+    }
+
+    .register-form input:focus,
+    .register-form select:focus {
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.5);
+    }
+
+    .success-message {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .student-table {
+      width: 90%;
+      margin: 40px auto;
+      border-collapse: collapse;
+      background: white;
+      color: black;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .student-table th {
+      background: #003b73;
+      color: white;
+      padding: 15px;
+    }
+
+    .student-table td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+
+<body class="faculty-page">
+
+  <nav class="navbar">
+    <h2 class="logo">KITSW</h2>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="about.html">about</a></li>
+        
+      </ul>
+  </nav>
+
+  <section class="faculty-section">
+
+    <h1>Student Course Registration</h1>
+
+    <div class="faculty-card" style="max-width:750px;margin:auto;">
+
+      <form id="registrationForm" class="register-form">
+
+        <input 
+          type="text" 
+          id="studentName" 
+          placeholder="Student Name" 
+          required
+        >
+
+        <input 
+          type="text" 
+          id="studentId" 
+          placeholder="Student ID" 
+          required
+        >
+
+        <input 
+          type="email" 
+          id="studentEmail" 
+          placeholder="Enter Gmail Address" 
+          required
+          pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
+          title="Email must end with @gmail.com"
+        >
+
+        <select id="department" required>
+          <option value="">Select Department</option>
+          <option>Computer Science</option>
+          <option>Information Technology</option>
+          <option>Electronics</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+        </select>
+
+        <select id="course" required>
+          <option value="">Select Course</option>
+          <option>Java Programming</option>
+          <option>Python Programming</option>
+          <option>Web Development</option>
+          <option>Database Management</option>
+        </select>
+
+        <select id="semester" required>
+          <option value="">Select Semester</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+          <option>Semester 5</option>
+          <option>Semester 6</option>
+          <option>Semester 7</option>
+          <option>Semester 8</option>
+        </select>
+
+        <button type="submit" class="btn">Register Course</button>
+
+        <p id="successMessage" class="success-message"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <section class="faculty-section">
+    <h1>Registered Students</h1>
+
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Student ID</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Course</th>
+          <th>Semester</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="studentTableBody">
+        <tr>
+          <td colspan="7">No students registered yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const registrationForm = document.getElementById("registrationForm");
+    const successMessage = document.getElementById("successMessage");
+    const studentTableBody = document.getElementById("studentTableBody");
+
+    let students = JSON.parse(localStorage.getItem("registeredStudents")) || [];
+
+    displayStudents();
+
+    registrationForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentId = document.getElementById("studentId").value.trim();
+      const studentEmail = document.getElementById("studentEmail").value.trim();
+      const department = document.getElementById("department").value;
+      const course = document.getElementById("course").value;
+      const semester = document.getElementById("semester").value;
+
+      const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+      if (!gmailPattern.test(studentEmail)) {
+        successMessage.textContent = "Please enter a valid Gmail address ending with @gmail.com";
+        successMessage.style.color = "red";
+        return;
+      }
+
+      const student = {
+        name: studentName,
+        id: studentId,
+        email: studentEmail,
+        department: department,
+        course: course,
+        semester: semester
+      };
+
+      students.push(student);
+
+      localStorage.setItem("registeredStudents", JSON.stringify(students));
+
+      displayStudents();
+
+      successMessage.textContent = "Registration successful!";
+      successMessage.style.color = "lightgreen";
+
+      registrationForm.reset();
+
+      setTimeout(function() {
+        successMessage.textContent = "";
+      }, 3000);
+    });
+
+    function displayStudents() {
+      studentTableBody.innerHTML = "";
+
+      if (students.length === 0) {
+        studentTableBody.innerHTML = `
+          <tr>
+            <td colspan="7">No students registered yet.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      students.forEach(function(student, index) {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${student.name}</td>
+          <td>${student.id}</td>
+          <td>${student.email}</td>
+          <td>${student.department}</td>
+          <td>${student.course}</td>
+          <td>${student.semester}</td>
+          <td>
+            <button class="delete-btn" onclick="deleteStudent(${index})">
+              Delete
+            </button>
+          </td>
+        `;
+
+        studentTableBody.appendChild(row);
+      });
+    }
+
+    function deleteStudent(index) {
+      students.splice(index, 1);
+      localStorage.setItem("registeredStudents", JSON.stringify(students));
+      displayStudents();
+    }
+  </script>
+
+</body>
+</html>
